@@ -1,0 +1,83 @@
+import React from "react";
+
+export default function App() {
+  const corFundo = "#f5f5f5";
+  const corHeader = "#2f6f8f";
+  const corCard = "#ffffff";
+  const corTexto = "#1f2937";
+  const corLinha = "#e5e7eb";
+
+  const tamanhoTitulo = "text-lg";
+  const tamanhoTexto = "text-sm";
+
+  const menu = [
+    "Appointments",
+    "Trips",
+    "Passwords",
+    "Pitches",
+    "Updates",
+  ];
+
+  const usuarios = [
+    { nome: "Amy Farha", cargo: "VP Sales" },
+    { nome: "Chris Jackson", cargo: "Vice Chairman" },
+    { nome: "Amanda Martin", cargo: "CEO" },
+    { nome: "Christy Thomas", cargo: "Lead Developer" },
+    { nome: "Melissa Jones", cargo: "CTO" },
+  ];
+
+  const tabs = ["home", "search", "add", "money", "more"];
+
+  return (
+    <div
+      className="flex items-center justify-center min-h-screen"
+      style={{ backgroundColor: corFundo }}
+    >
+      <div className="w-80 bg-white rounded-3xl shadow-lg overflow-hidden">
+        <div
+          className="p-3 text-white text-center"
+          style={{ backgroundColor: corHeader }}
+        >
+          <h2 className={tamanhoTitulo}>Elements</h2>
+        </div>
+
+        <div style={{ backgroundColor: corCard }}>
+          {menu.map((item, index) => (
+            <div
+              key={index}
+              className="flex justify-between items-center px-4 py-3"
+              style={{ borderBottom: `1px solid ${corLinha}` }}
+            >
+              <span className={tamanhoTexto} style={{ color: corTexto }}>
+                {item}
+              </span>
+              <span>›</span>
+            </div>
+          ))}
+
+          {usuarios.map((user, index) => (
+            <div
+              key={index}
+              className="flex items-center gap-3 px-4 py-3"
+              style={{ borderBottom: `1px solid ${corLinha}` }}
+            >
+              <div className="w-10 h-10 bg-gray-300 rounded-full"></div>
+              <div>
+                <p className={tamanhoTexto} style={{ color: corTexto }}>
+                  {user.nome}
+                </p>
+                <p className="text-xs text-gray-500">{user.cargo}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex justify-around items-center py-3 border-t">
+          {tabs.map((tab, index) => (
+            <div key={index} className="w-6 h-6 bg-gray-400 rounded"></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
